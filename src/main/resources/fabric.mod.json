@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblemon_life_challenge",
+  "version": "${version}",
+  "name": "Cobblemon Life Challenge",
+  "description": "Desafio de vidas para dos jugadores: cada Pokemon debilitado cuesta 1 vida; las ligas devuelven 5.",
+  "authors": ["Cobblemon Life Challenge"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.cobblelife.challenge.LifeChallengeMod"],
+    "client": ["com.cobblelife.challenge.client.LifeChallengeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cobblemon": ">=1.8.0"
+  }
+}
