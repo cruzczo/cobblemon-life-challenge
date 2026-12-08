@@ -23,14 +23,20 @@ public class LifeChallengeClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register(LifeChallengeClient::render);
     }
 
-    private static void render(DrawContext g, net.minecraft.client.render.RenderTickCounter tick) {
+        private static void render(DrawContext g, net.minecraft.client.render.RenderTickCounter tick) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (data == null || mc.options.hudHidden || mc.getDebugHud().shouldShowDebugHud()) return;
-        int x = 6, y = 6;
         boolean dead = data.lives() <= 0;
-        g.drawTextWithShadow(mc.textRenderer, data.name(), x, y, 0xFFFFFF);
-        y += 11;
+        String name = data.name();
+        String lives = dead ? "0 / " + data.max() + " VIDAS — SIN VIDAS" : data.lives() + " / " + data.max() + " VIDAS";
+        String region = "REGIÓN: " + data.region().toUpperCase(java.util.Locale.ROOT);
         int hearts = data.max() / 2;
+        int blockW = Math.max(hearts * 9, Math.max(mc.textRenderer.getWidth(name),
+                Math.max(mc.textRenderer.getWidth(lives), mc.textRenderer.getWidth(region))));
+        int x = g.getScaledWindowWidth() - blockW - 6;
+        int y = 212; // <- altura: subí o bajá este número para ajustar respecto al mapa
+        g.drawTextWithShadow(mc.textRenderer, name, x, y, 0xFFFFFF);
+        y += 11;
         for (int i = 0; i < hearts; i++) {
             int hx = x + i * 9;
             g.drawGuiTexture(EMPTY, hx, y, 9, 9);
@@ -39,9 +45,8 @@ public class LifeChallengeClient implements ClientModInitializer {
             else if (rest == 1) g.drawGuiTexture(HALF, hx, y, 9, 9);
         }
         y += 11;
-        String t = dead ? "0 / " + data.max() + " VIDAS — SIN VIDAS" : data.lives() + " / " + data.max() + " VIDAS";
-        g.drawTextWithShadow(mc.textRenderer, t, x, y, dead ? 0xFF4040 : 0xFFFFFF);
+        g.drawTextWithShadow(mc.textRenderer, lives, x, y, dead ? 0xFF4040 : 0xFFFFFF);
         y += 11;
-        g.drawTextWithShadow(mc.textRenderer, "REGIÓN: " + data.region().toUpperCase(java.util.Locale.ROOT), x, y, 0xFFD060);
+        g.drawTextWithShadow(mc.textRenderer, region, x, y, 0xFFD060);
     }
 }
